@@ -48,10 +48,9 @@
             vscode-json-languageserver
             yaml-language-server
 
-            icu
-
             prek
             nixd
+            go-task
           ];
         };
         treefmt = {
