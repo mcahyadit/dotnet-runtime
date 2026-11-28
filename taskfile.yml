@@ -2,5 +2,8 @@ version: '3'
 
 tasks:
   gen-intrin:
-      cmds:
-        - ./src/coreclr/tools/Common/JitInterface/ThunkGenerator/gen.sh
+    cmds:
+      - ./src/coreclr/tools/Common/JitInterface/ThunkGenerator/gen.sh
+  build:
+    cmds:
+      - devcontainer exec --docker-path podman ./build.sh
