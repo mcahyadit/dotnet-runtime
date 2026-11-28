@@ -51,6 +51,8 @@
             prek
             nixd
             go-task
+
+            devcontainer
           ];
         };
         treefmt = {
