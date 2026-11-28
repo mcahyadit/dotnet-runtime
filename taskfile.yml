@@ -1,4 +1,4 @@
-version: '3'
+version: "3"
 
 tasks:
   gen-intrin:
@@ -7,3 +7,29 @@ tasks:
   build:
     cmds:
       - devcontainer exec --docker-path podman ./build.sh
+
+  test:
+    deps:
+      - for:
+          - "Avx512BitAlg/Avx512BitAlg_r"
+          - "Avx512BitAlg/Avx512BitAlg_ro"
+          - "Avx512BitAlg_VL_Vector128/Avx512BitAlg_VL_Vector128_r"
+          - "Avx512BitAlg_VL_Vector128/Avx512BitAlg_VL_Vector128_ro"
+          - "Avx512BitAlg_VL_Vector256/Avx512BitAlg_VL_Vector256_r"
+          - "Avx512BitAlg_VL_Vector256/Avx512BitAlg_VL_Vector256_ro"
+          - "Avx512VPopcntDQ/Avx512VPopcntDQ_r"
+          - "Avx512VPopcntDQ/Avx512VPopcntDQ_ro"
+          - "Avx512VPopcntDQ_VL_Vector128/Avx512VPopcntDQ_VL_Vector128_r"
+          - "Avx512VPopcntDQ_VL_Vector128/Avx512VPopcntDQ_VL_Vector128_ro"
+          - "Avx512VPopcntDQ_VL_Vector256/Avx512VPopcntDQ_VL_Vector256_r"
+          - "Avx512VPopcntDQ_VL_Vector256/Avx512VPopcntDQ_VL_Vector256_ro"
+        vars:
+          PROJ: '{{.ITEM}}'
+        task: test-build
+    cmds:
+      - cmd: devcontainer exec --docker-path podman ./src/tests/run.sh -tree:"JIT/HardwareIntrinsics/HardwareIntrinsics_X86_Avx512_r" -v
+
+  test-build:
+    cmds:
+      - devcontainer exec --docker-path podman ./src/tests/build.sh -test:"JIT/HardwareIntrinsics/X86_Avx512/{{.PROJ}}.csproj" -priority1
+
