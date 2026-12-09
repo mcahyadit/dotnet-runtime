@@ -6,7 +6,7 @@ tasks:
       - ./src/coreclr/tools/Common/JitInterface/ThunkGenerator/gen.sh
   build:
     cmds:
-      - devcontainer exec --docker-path podman ./build.sh
+      - devcontainer exec --docker-path podman ./build.sh -lc Release
 
   test:
     cmds:
