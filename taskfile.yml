@@ -8,7 +8,13 @@ tasks:
     cmds:
       - devcontainer exec --docker-path podman ./build.sh -lc Release
 
+  up:
+    cmds:
+      - devcontainer up --docker-path podman
+
   test:
+    deps:
+      - up
     cmds:
       - cmd: devcontainer exec --docker-path podman ./src/tests/build.sh -test:"JIT/HardwareIntrinsics/HardwareIntrinsics_X86_Avx512_ro.csproj" -priority1
       - cmd: devcontainer exec --docker-path podman ./src/tests/run.sh -tree:"JIT/HardwareIntrinsics/HardwareIntrinsics_X86_Avx512_ro" -v
